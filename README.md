@@ -1,69 +1,59 @@
 <div align="center">
-  
-  # <a href="https://alarcia.dev"><img src="public/logo_round.png" alt="Logo" height="40" valign="middle"> alarcia.dev</a>
 
-  **High-Performance, Data-Driven, Minimalist Bento Portfolio**
+  <h1><a href="https://alarcia.dev"><img src="public/logo_round.png" alt="alarcia.dev icon" height="40" valign="middle"> alarcia.dev</a></h1>
 
-  <p align="center">
-   <a href="https://astro.build/"><img src="https://img.shields.io/badge/Astro-FF5D01?logo=astro&logoColor=white" alt="Astro" /></a>
-    <a href="https://fontawesome.com/"><img src="https://img.shields.io/badge/FontAwesome-339AF0?logo=font-awesome&logoColor=white" alt="FontAwesome" /></a>
-    <a href="https://devicon.dev/"><img src="https://img.shields.io/badge/Devicon-60BE86?logo=icomoon&logoColor=white" alt="Devicon" /></a>
+  <p>
+    <a href="https://astro.build/"><img src="https://img.shields.io/badge/Astro-FF5D01?logo=astro&logoColor=white" alt="Astro" /></a>
+    <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" /></a>
+    <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white" alt="Docker" /></a>
+    <a href="https://fontawesome.com/"><img src="https://img.shields.io/badge/Font%20Awesome-528DD7?logo=fontawesome&logoColor=white" alt="Font Awesome" /></a>
+    <a href="https://nginx.org/"><img src="https://img.shields.io/badge/Nginx-009639?logo=nginx&logoColor=white" alt="Nginx" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/alarcia/alarcia.dev" alt="License" /></a>
   </p>
+
+  <p><strong>A digital calling card featuring selected software projects, small experiments, GitHub activity, and contact details.</strong></p>
+
+  <p>
+    <img height="420" alt="Desktop view of alarcia.dev" src="public/screenshot.png" />
+  </p>
+
 </div>
 
-![Portfolio Preview](public/screenshot.png)
+## About
 
----
+Professional profiles, projects, activity, and contact details are often scattered across different services. alarcia.dev brings them together in one responsive page that works as a digital calling card.
 
-## Features
+The page presents substantial projects separately from small tools, experiments, and toys. It is a personal portfolio, not a blog or a portfolio-building product.
 
-- 🍱 **Bento Grid Architecture**: A modular, highly visual interface that organizes complex information into clean, digestible blocks.
-- ⚡ **Astro-Powered Performance**: Static-first generation with near-zero client-side JavaScript for instant load times.
-- 🐙 **Automated GitHub Statistics**: Direct integration with the GitHub API to display real-time contribution metrics and repository data.
-- 🟢 **Dynamic Status Card**: Live status text and tags sourced from GitHub Gist, with local JSON fallback for resilient rendering.
-- 🕒 **Recent Activity Feed**: Activity card focused on the latest commits and repositories, automatically refreshed from public GitHub events.
-- 📄 **Built-In CV Access**: Dedicated contact entry linking directly to your CV for immediate recruiter-friendly navigation.
-- 🎨 **Native Tech Stack Icons**: Vibrant, official iconography provided by Devicon and FontAwesome without the overhead of custom asset management.
-- 🧩 **Refined Project Cards**: Projects and Tools & Toys cards now ship with dedicated layouts including visual tags, type badges, and direct external links.
-- 🌍 **Privacy-First Design**: Zero-cookie implementation that respects user data and simplifies global compliance.
-- 📦 **JSON-Powered Content**: Fully decoupled data architecture. All personal data, projects, and tech stacks are managed via `site.json`, `projects.json`, and `techstack.json`.
+## How it works
 
----
+- Astro generates a static page from independent Bento cards; the browser does not need a client-rendered application.
+- `site.json`, `projects.json`, and `techstack.json` keep profile, project, and technology content separate from card markup.
+- GitHub activity combines build-time GraphQL data when an optional token is available with client-side public API updates.
+- Recent public activity loads from GitHub; the current status is fetched from a public Gist with a local JSON fallback.
 
-## Build your own
+## Stack
 
-Built with a data-driven architecture, this repository functions as a ready-to-use template for any developer. Deployment is achievable in minutes by editing a single configuration file.
+- **Astro** builds static HTML, so the portfolio can be served without an application
+  server.
+- **TypeScript** types Astro component props and uses Astro's strict TypeScript
+  configuration.
+- **JSON** keeps portfolio content editable without introducing a content
+  database.
+- **Font Awesome** supplies icons for contact and external
+  links.
+- **Docker and Nginx** package and serve the generated static files as a small
+  container.
 
-1. **Fork this repository** to a personal GitHub account.
-2. **Configure Data Files**: All essential content is managed through JSON files in `src/data/`:
-   - `site.json`: Hero text, social links, SEO metadata, and card labels.
-  - `site.json` also controls your CV entry (`contact.cv`, `contact.resume`) and live status system (`statusSource`, `status`).
-   - `projects.json`: Comprehensive list of open-source projects or portfolio work.
-  - `projects.json` also powers the `toolsAndToys` dataset and recent activity fallback entries.
-   - `techstack.json`: Catalog of technologies and tools displayed in the stack section.
-3. **Refine the aesthetic**: All card titles are optional. Removing strings from the `labels` object in `site.json` will hide headers automatically for an ultra-minimalist appearance.
-4. **Deploy**: Compatible with all major static hosting platforms (Vercel, Netlify, Cloudflare Pages) with zero configuration.
+## How it was built
 
-Current card behavior is intentionally specialized: the Projects card highlights each project with stack tags and outbound links, while the Tools & Toys card focuses on lightweight experiments with explicit type badges (`tool` / `toy`) and compact quick-access links.
+Design, architecture, feature decisions, code review and testing are not delegated.
+AI coding agents write most of the implementation, working from those decisions and the
+rules in [AGENTS.md](AGENTS.md).
 
----
+## Planned work
 
-## Tech Stack
-
-- **Framework:** [Astro 6](https://astro.build/)
-- **Architecture:** Bento Grid (CSS Grid & Flexbox)
-- **Icons & Assets:** [FontAwesome 6](https://fontawesome.com/), [Devicon](https://devicon.dev/)
-- **Development:** [TypeScript](https://www.typescriptlang.org/)
-- **Infrastructure:** [Docker](https://www.docker.com/) (Self-hosting optimized)
-
----
-
-## Roadmap to Production
-
-The following milestones are prioritized for the upcoming production release:
-
-- **Localization**: Adding support to switch the interface to Spanish.
-- **Dark Mode Toggle**: Implementing a user-facing switch for light and dark themes.
+Planned changes are tracked in [docs/backlog.md](docs/backlog.md).
 
 ---
 

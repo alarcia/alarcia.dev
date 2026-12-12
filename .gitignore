@@ -1,16 +1,13 @@
 # dependencies
 node_modules/
-npm-cache/
 
 # build output
 dist/
 .astro/
-_site/
 
 # environment variables
 .env
 .env.*
-!.env.example
 
 # logs
 *.log
@@ -32,14 +29,6 @@ pnpm-debug.log*
 
 # Tooling
 .npm_cache/
-.kiro/
-.agents/
-.trae/
-skills-lock.json
 
-# Custom
-prototypes/
+# Local helper
 init
-
-# Agents
-AGENTS.md

@@ -134,40 +134,5 @@
       ],
       "type": "toy"
     }
-  ],
-  "recentContributions": [
-    {
-      "project": "rust-lang/cargo",
-      "time": "2 days ago",
-      "icon": "📦",
-      "links": [
-        {
-          "name": "PR",
-          "url": "#"
-        }
-      ]
-    },
-    {
-      "project": "kubernetes/kubernetes",
-      "time": "1 week ago",
-      "icon": "☸️",
-      "links": [
-        {
-          "name": "Issue",
-          "url": "#"
-        }
-      ]
-    },
-    {
-      "project": "DefinitelyTyped",
-      "time": "2 weeks ago",
-      "icon": "📘",
-      "links": [
-        {
-          "name": "PR",
-          "url": "#"
-        }
-      ]
-    }
   ]
 }
