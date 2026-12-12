@@ -16,6 +16,7 @@
 - Read `docs/backlog.md` before starting; flag entries that must precede the task or are costly to defer.
 - Read `specs/NNN-name/spec.md` and `plan.md` before coding. The active spec is the highest-numbered folder unless the user names another.
 - Work on one task per session. Implement only the active spec; update it before changing scope.
+- Bugs and small changes (they fit in one session and touch no persisted data or public contracts) need no spec.
 - When a task is complete, mark its checkbox, add 3–5 lines to its `plan.md` log, and remove its completed backlog entry.
 - Write repository documentation in English.
 
