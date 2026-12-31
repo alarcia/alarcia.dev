@@ -67,6 +67,7 @@
       "id": "nevera",
       "icon": "🥬",
       "title": "nevera",
+      "status": "In progress",
       "description": "Household food inventory: what is stored, on which shelf and when it expires.",
       "tags": [
         {

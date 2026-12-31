@@ -11,18 +11,16 @@ const { delayIndex } = Astro.props;
 
 <BentoCard delayIndex={delayIndex} className="hero-card">
   <div class="content">
-    <div class="header">
-      <img 
-        src={hero.avatar} 
-        alt={`${hero.title} avatar`} 
-        class="avatar" 
-        width="96"
-        height="96"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <h1 class="title">{hero.title}</h1>
-    </div>
+    <img
+      src={hero.avatar}
+      alt={`${hero.title} avatar`}
+      class="avatar"
+      width="96"
+      height="96"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <h1 class="title">{hero.title}</h1>
     <p class="subtitle">{hero.subtitle}</p>
     <p class="description text-secondary">{hero.description}</p>
   </div>
@@ -30,22 +28,16 @@ const { delayIndex } = Astro.props;
 
 <style>
   .content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-  .header {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto 1fr;
     align-items: center;
-    gap: 1rem;
-    margin-bottom: 0.75rem;
+    gap: 0.75rem 1rem;
   }
   .avatar {
     width: 4rem;
     height: 4rem;
     border-radius: 50%;
     object-fit: contain;
-    flex-shrink: 0;
   }
   .title {
     font-size: 2.25rem;
@@ -58,17 +50,22 @@ const { delayIndex } = Astro.props;
     font-size: 1.1875rem;
     font-weight: 700;
     line-height: 1.35;
-    margin: 0 0 0.75rem 0;
-    max-width: 14em; /* wraps after the "·" instead of inside "Java & Spring" */
+    margin: 0;
+    max-width: 14em; /* wraps before "Java & Spring", not inside it */
   }
   .description {
-    line-height: 1.55;
+    line-height: 1.5;
     margin: 0;
     text-wrap: pretty;
   }
+  .subtitle, .description { grid-column: 1 / -1; }
 
-  /* Keeps the name on one line when the left column is at its narrowest. */
+  /* Name and role next to the avatar. */
   @media (min-width: 80rem) {
-    .title { font-size: min(2.25rem, 2.5vw); }
+    .content { row-gap: 0; }
+    .avatar { grid-row: span 2; width: 5.5rem; height: 5.5rem; }
+    .title { align-self: end; }
+    .subtitle { grid-column: 2; align-self: start; }
+    .description { margin-top: 0.5rem; }
   }
 </style>

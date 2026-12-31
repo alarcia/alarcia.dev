@@ -56,11 +56,13 @@ const { delayIndex } = Astro.props;
 <style>
   .projects-list { display: grid; gap: 0.75rem; }
   @media (min-width: 40rem) { .projects-list { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 64rem) { .projects-list { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); } }
+  @media (min-width: 64rem) { .projects-list { grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); } }
+  /* Too narrow for six in a row: 3 + 3 instead of 5 + 1. */
+  @media (min-width: 64rem) and (max-width: 87rem) { .projects-list:has(> :nth-child(6)) { grid-template-columns: repeat(3, 1fr); } }
   .project-item {
     position: relative;
-    display: flex; flex-direction: column; gap: 0.625rem;
-    padding: 0.875rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+    padding: 0.75rem 0.875rem;
     background: var(--bg-app);
     border-radius: 1rem;
   }
@@ -85,7 +87,7 @@ const { delayIndex } = Astro.props;
 
   .project-description { font-size: 0.875rem; margin: 0; line-height: 1.45; text-wrap: balance; }
 
-  .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: auto; }
+  .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto; }
   .project-link {
     font-size: 0.8125rem;
     font-weight: 500;
@@ -100,7 +102,7 @@ const { delayIndex } = Astro.props;
   .project-link:hover { color: var(--text-primary); }
   .project-link i { font-size: 0.75em; }
   .project-link.featured {
-    padding: 0.3125rem 0.625rem;
+    padding: 0.3125rem 0.5rem;
     border-radius: 999px;
     background: var(--text-primary);
     color: var(--bg-card);

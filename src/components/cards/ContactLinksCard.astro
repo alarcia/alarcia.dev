@@ -52,7 +52,7 @@ const cvUrl = contact.cv ?? '/resume.pdf';
           const label = button.querySelector('.copy-label');
           if (label) {
             const originalText = label.textContent;
-            label.textContent = "Copied to clipboard!";
+            label.textContent = "Copied!";
             setTimeout(() => {
               label.textContent = originalText;
             }, 2000);
@@ -65,8 +65,10 @@ const cvUrl = contact.cv ?? '/resume.pdf';
 
 <style>
   .connect-list {
-    display: block;
-    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
   .connect-item {
     display: flex;

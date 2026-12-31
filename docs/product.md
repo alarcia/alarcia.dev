@@ -14,7 +14,8 @@ Mainly recruiters, and anyone else looking for a concise introduction to the pro
 - On desktop, from 1440×780 up, everything is visible without scrolling. Make room by removing content, not with text under 13px.
 - Prefer clear, concrete evidence of work over volume or unsupported claims.
 - Give substantial projects more prominence than small experiments and toys.
-- Projects are the main attraction: feature at least four, and leave room for more tools and toys than featured projects. One desktop screen holds four featured projects and six tools or toys.
+- Projects are the main attraction: aim to feature five or six, and leave room for more tools and toys than that. One desktop screen holds six featured projects and eight tools or toys.
+- When a bigger project arrives, the smallest featured one moves down to Tools & Toys.
 - Keep interactions and easter eggs optional; they must not obstruct the core introduction.
 - Include content when it helps visitors understand the profile or work.
 

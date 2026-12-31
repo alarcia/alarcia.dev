@@ -32,6 +32,8 @@ The page presents substantial projects separately from small tools, experiments,
 - `site.json`, `projects.json`, and `techstack.json` keep profile, project, and technology content separate from card markup.
 - A project link with `"featured": true` is shown as a button. To add a demo, add
   `{ "name": "Live demo", "url": "…", "featured": true }` to the project's `links`.
+- The screen has room for six projects and eight tools or toys. To move a project down, move its entry
+  from `projects` to `toolsAndToys` and add `"type": "tool"` or `"type": "toy"`.
 - GitHub activity combines build-time GraphQL data when an optional token is available with client-side public API updates.
 - `public/og-image.png` is the preview shown when the link is shared. It is a static image that
   repeats the header text, so replace it when that text changes.

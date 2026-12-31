@@ -18,16 +18,16 @@ const { delayIndex } = Astro.props;
         <h3 class="title">
           {item.icon && <span aria-hidden="true">{item.icon}</span>}
           {item.title}
+          {item.type && <span class={`badge text-mono ${item.type}`}>{item.type}</span>}
         </h3>
-        <p class="description text-secondary">{item.description}</p>
-        <div class="meta">
+        <p class="description text-secondary">
+          {item.description}
           {item.links?.map(link => (
-            <a href={link.url} target="_blank" rel="noopener noreferrer" class="link text-mono text-secondary">
+            <a href={link.url} target="_blank" rel="noopener noreferrer" class="link text-mono">
               <i class="fas fa-external-link-alt"></i> {link.name}
             </a>
           ))}
-          {item.type && <span class={`badge text-mono ${item.type}`}>{item.type}</span>}
-        </div>
+        </p>
       </div>
     ))}
   </div>
@@ -36,21 +36,15 @@ const { delayIndex } = Astro.props;
 <style>
   .list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-    gap: 1.25rem 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.625rem 1.25rem;
   }
-  .item { display: flex; flex-direction: column; gap: 0.25rem; }
+  @media (min-width: 80rem) { .list { grid: repeat(2, auto) / auto-flow minmax(0, 1fr); } }
 
-  .title { display: flex; gap: 0.375rem; font-size: 0.9375rem; font-weight: 700; line-height: 1.4; margin: 0; }
-  .description { font-size: 0.875rem; margin: 0; line-height: 1.4; text-wrap: balance; }
+  .title { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.375rem; font-size: 0.9375rem; font-weight: 700; line-height: 1.4; margin: 0 0 0.125rem; }
+  .description { font-size: 0.875rem; margin: 0; line-height: 1.45; }
 
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin-top: auto; }
-  .link {
-    display: flex; align-items: center; gap: 0.375rem;
-    padding: 0.25rem 0;
-    font-size: 0.8125rem; font-weight: 500;
-    transition: color 0.2s ease;
-  }
+  .link { font-size: 0.8125rem; font-weight: 500; white-space: nowrap; transition: color 0.2s ease; }
   .link:hover { color: var(--text-primary); }
   .link i { font-size: 0.75em; }
 
