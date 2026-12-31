@@ -1,25 +1,6 @@
 {
   "projects": [
     {
-      "id": "alarcia.dev",
-      "icon": "🍱",
-      "title": "alarcia.dev",
-      "description": "High-Performance, Data-Driven, Minimalist Bento Portfolio.",
-      "tags": [
-        {
-          "name": "Astro",
-          "bg": "#8F0595",
-          "text": "#FFFFFF"
-        }
-      ],
-      "links": [
-        {
-          "name": "GitHub",
-          "url": "https://github.com/alarcia/alarcia.dev"
-        }
-      ]
-    },
-    {
       "id": "harvest",
       "icon": "📦",
       "title": "Harvest",
@@ -52,12 +33,13 @@
       ],
       "links": [
         {
-          "name": "GitHub",
-          "url": "https://github.com/alarcia/illa-notifier"
+          "name": "Telegram",
+          "url": "https://t.me/cartelera_illa",
+          "featured": true
         },
         {
-          "name": "t.me/cartelera_illa",
-          "url": "https://t.me/cartelera_illa"
+          "name": "GitHub",
+          "url": "https://github.com/alarcia/illa-notifier"
         }
       ]
     },
@@ -65,6 +47,7 @@
       "id": "pandabeer.es",
       "icon": "🍺",
       "title": "pandabeer.es",
+      "status": "In progress",
       "description": "Content-first, high-performance frontend for a craft brewery.",
       "tags": [
         {
@@ -79,6 +62,25 @@
           "url": "https://github.com/alarcia/pandabeer.es"
         }
       ]
+    },
+    {
+      "id": "nevera",
+      "icon": "🥬",
+      "title": "nevera",
+      "description": "Household food inventory: what is stored, on which shelf and when it expires.",
+      "tags": [
+        {
+          "name": "Go",
+          "bg": "#E0F2FE",
+          "text": "#075985"
+        }
+      ],
+      "links": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/alarcia/nevera"
+        }
+      ]
     }
   ],
   "toolsAndToys": [
@@ -86,37 +88,11 @@
       "id": "charger-watts",
       "icon": "⚡",
       "title": "Charger Watts",
-      "description": "Plug in your Mac and get a notification with the actual charging wattage.",
+      "description": "Notifies your Mac's actual charging wattage.",
       "links": [
         {
           "name": "GitHub",
           "url": "https://github.com/alarcia/charger-watts"
-        }
-      ],
-      "type": "tool"
-    },
-    {
-      "id": "jumpstart.md",
-      "icon": "🚀",
-      "title": "jumpstart.md",
-      "description": "Single-file, agent-driven project starter: a structured checklist that guides decisions on stack, infra, docs, and launch.",
-      "links": [
-        {
-          "name": "GitHub",
-          "url": "https://github.com/alarcia/jumpstart.md"
-        }
-      ],
-      "type": "tool"
-    },
-    {
-      "id": "java-evolution-labs",
-      "icon": "☕",
-      "title": "Java Evolution Labs",
-      "description": "Collection of micro-labs demonstrating the evolution of the Java language.",
-      "links": [
-        {
-          "name": "GitHub",
-          "url": "https://github.com/alarcia/java-evolution-labs"
         }
       ],
       "type": "tool"

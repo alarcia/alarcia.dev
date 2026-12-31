@@ -6,13 +6,15 @@ alarcia.dev is a digital calling card that brings a professional profile, select
 
 ## Visitors
 
-People looking for a concise introduction to the professional profile, selected work, and contact details.
+Mainly recruiters, and anyone else looking for a concise introduction to the professional profile, selected work, and contact details.
 
 ## Product principles
 
 - Make the profile, substantial projects, and contact details easy to find at a glance.
+- On desktop, from 1440×780 up, everything is visible without scrolling. Make room by removing content, not with text under 13px.
 - Prefer clear, concrete evidence of work over volume or unsupported claims.
 - Give substantial projects more prominence than small experiments and toys.
+- Projects are the main attraction: feature at least four, and leave room for more tools and toys than featured projects. One desktop screen holds four featured projects and six tools or toys.
 - Keep interactions and easter eggs optional; they must not obstruct the core introduction.
 - Include content when it helps visitors understand the profile or work.
 
@@ -23,5 +25,5 @@ People looking for a concise introduction to the professional profile, selected 
 | Project | A medium-sized or serious piece of work presented as primary portfolio work. | `projects` |
 | Tool | A small experiment with practical utility. | `toolsAndToys[].type: "tool"` |
 | Toy | A small, playful or trivial experiment, including games. | `toolsAndToys[].type: "toy"` |
-| Contribution | A recent item of public GitHub activity. | `RecentContributionsCard` |
-| Status | A short update about current focus, optionally with tags. | `status` |
+| Core stack | The best-mastered technologies, shown first and larger than those used in side projects. | `core` |
+| Featured link | A project link shown as a button, such as a live demo. | `links[].featured` |

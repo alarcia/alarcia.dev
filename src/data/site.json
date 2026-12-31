@@ -1,17 +1,20 @@
 {
   "hero": {
     "title": "Javi Alarcia",
-    "subtitle": "Software Engineer",
+    "subtitle": "Senior Backend Engineer · Java & Spring",
     "website": "alarcia.dev",
     "avatar": "/logo.png",
-    "description": "Building things for the fun of it, usually with a couple of agents by my side. Coding since 2015."
+    "description": "Java & Spring for banking and the public sector. After hours, I build my own tools with a couple of agents by my side. Coding since 2015.",
+    "summary": "Senior Backend Engineer working with Java & Spring for banking and the public sector. Coding since 2015, and building my own tools after hours."
   },
   "contact": {
     "email": "javi@alarcia.dev",
+    "linkedin": "https://www.linkedin.com/in/javier-alarcia",
     "github": "https://github.com/alarcia",
     "cv": "/javi-alarcia.pdf",
     "resume": "Complete CV"
   },
+  "source": "https://github.com/alarcia/alarcia.dev",
   "labels": {
     "projects": "Projects",
     "activity": "Activity",
@@ -19,34 +22,9 @@
     "contact": "Contact",
     "toolsAndToys": "TOOLS & TOYS",
     "githubActivity": "Activity",
-    "recentActivity": "Contributions",
-    "techStack": "",
+    "coreStack": "Core stack",
+    "sideProjects": "Side projects",
     "quickConnect": "",
-    "status": "Status"
-  },
-  "statusSource": {
-    "gistOwner": "alarcia",
-    "gistId": "1486cb5225e1a4c3ef6e31844f45f5af",
-    "gistFileName": "alarcia.dev_status.json"
-  },
-  "status": {
-    "text": "Focused on building my bento website.",
-    "tags": [
-      {
-        "name": "Antigravity",
-        "bg": "#4285F4",
-        "text": "#FFFFFF"
-      },
-      {
-        "name": "Astro",
-        "bg": "#8F0595",
-        "text": "#FFFFFF"
-      },
-      {
-        "name": "Gemini",
-        "bg": "#078EFA",
-        "text": "#FFFFFF"
-      }
-    ]
+    "source": "Source"
   }
 }

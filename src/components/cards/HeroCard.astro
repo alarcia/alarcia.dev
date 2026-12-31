@@ -16,8 +16,8 @@ const { delayIndex } = Astro.props;
         src={hero.avatar} 
         alt={`${hero.title} avatar`} 
         class="avatar" 
-        width="64" 
-        height="64"
+        width="96"
+        height="96"
         loading="eager"
         fetchpriority="high"
       />
@@ -29,41 +29,46 @@ const { delayIndex } = Astro.props;
 </BentoCard>
 
 <style>
-  .hero-card {
-    height: 100%;
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
   }
   .header {
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
   }
   .avatar {
-    width: 64px;
-    height: 64px;
-    background-color: var(--border-color);
+    width: 4rem;
+    height: 4rem;
     border-radius: 50%;
     object-fit: contain;
     flex-shrink: 0;
   }
   .title {
-    font-size: 2rem;
+    font-size: 2.25rem;
     font-weight: 800;
     letter-spacing: -0.03em;
+    line-height: 1.1;
     margin: 0;
-    text-wrap: balance;
   }
   .subtitle {
-    font-size: 1.125rem;
-    font-weight: 600;
-    margin: 0 0 12px 0;
-    line-height: 1.4;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 0.75rem 0;
+    max-width: 14em; /* wraps after the "·" instead of inside "Java & Spring" */
   }
   .description {
-    font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.55;
     margin: 0;
-    max-width: 95%;
     text-wrap: pretty;
+  }
+
+  /* Keeps the name on one line when the left column is at its narrowest. */
+  @media (min-width: 80rem) {
+    .title { font-size: min(2.25rem, 2.5vw); }
   }
 </style>

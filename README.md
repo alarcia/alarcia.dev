@@ -28,9 +28,13 @@ The page presents substantial projects separately from small tools, experiments,
 ## How it works
 
 - Astro generates a static page from independent Bento cards; the browser does not need a client-rendered application.
+- On desktop, from 1440×780 up, the whole page fits on one screen. Smaller windows scroll.
 - `site.json`, `projects.json`, and `techstack.json` keep profile, project, and technology content separate from card markup.
+- A project link with `"featured": true` is shown as a button. To add a demo, add
+  `{ "name": "Live demo", "url": "…", "featured": true }` to the project's `links`.
 - GitHub activity combines build-time GraphQL data when an optional token is available with client-side public API updates.
-- Recent public activity loads from GitHub; the current status is fetched from a public Gist with a local JSON fallback.
+- `public/og-image.png` is the preview shown when the link is shared. It is a static image that
+  repeats the header text, so replace it when that text changes.
 
 ## Stack
 

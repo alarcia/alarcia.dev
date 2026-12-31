@@ -8,6 +8,7 @@ interface Props {
 }
 const { delayIndex } = Astro.props;
 
+const linkedinHandle = contact.linkedin.replace('https://www.linkedin.com/', '');
 const githubHandle = contact.github.replace('https://github.com/', '@');
 const cvUrl = contact.cv ?? '/resume.pdf';
 ---
@@ -22,6 +23,11 @@ const cvUrl = contact.cv ?? '/resume.pdf';
       <span class="connect-label copy-label">{contact.email}</span>
       <i class="fa-regular fa-copy copy-hint-icon"></i>
     </button>
+    <a href={contact.linkedin} aria-label="LinkedIn" class="connect-item" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-linkedin connect-icon"></i>
+      <span class="connect-label">{linkedinHandle}</span>
+      <i class="fas fa-external-link-alt link-hint-icon"></i>
+    </a>
     <a href={contact.github} aria-label="GitHub" class="connect-item" target="_blank" rel="noopener noreferrer">
       <i class="fa-brands fa-github connect-icon"></i>
       <span class="connect-label">{githubHandle}</span>
@@ -66,35 +72,28 @@ const cvUrl = contact.cv ?? '/resume.pdf';
     display: flex;
     align-items: center;
     width: 100%;
-    gap: 16px;
-    padding-bottom: 20px;
+    gap: 0.875rem;
+    padding: 0.3125rem 0;
     text-decoration: none;
     color: var(--text-primary);
     transition: opacity 0.2s ease, transform 0.2s ease;
     background: transparent;
     border: none;
     margin: 0;
-    padding-left: 0;
-    padding-right: 0;
-    padding-top: 0;
     cursor: pointer;
     font-family: inherit;
     text-align: left;
     appearance: none;
     box-shadow: none;
-    outline: none;
-  }
-  .connect-item:last-child {
-    padding-bottom: 8px;
   }
   .connect-item:hover {
     opacity: 0.7;
     transform: translateX(4px);
   }
   .connect-icon {
-    font-size: 22px;
-    width: 24px;
-    height: 24px;
+    font-size: 1.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -108,8 +107,8 @@ const cvUrl = contact.cv ?? '/resume.pdf';
   }
   .copy-hint-icon {
     opacity: 0;
-    font-size: 14px;
-    margin-left: 4px;
+    font-size: 0.875rem;
+    margin-left: 0.25rem;
     color: var(--text-secondary);
     transition: opacity 0.2s ease, transform 0.2s ease;
     transform: translateX(-4px);
@@ -120,8 +119,8 @@ const cvUrl = contact.cv ?? '/resume.pdf';
   }
   .link-hint-icon {
     opacity: 0;
-    font-size: 14px;
-    margin-left: 4px;
+    font-size: 0.875rem;
+    margin-left: 0.25rem;
     color: var(--text-secondary);
     transition: opacity 0.2s ease, transform 0.2s ease;
     transform: translateX(-4px);

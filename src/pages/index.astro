@@ -4,69 +4,73 @@ import HeroCard from "../components/cards/HeroCard.astro";
 import ProjectsCard from "../components/cards/ProjectsCard.astro";
 import GithubActivityCard from "../components/cards/GithubActivityCard.astro";
 import ToolsAndToysCard from "../components/cards/ToolsAndToysCard.astro";
-import RecentContributionsCard from "../components/cards/RecentContributionsCard.astro";
 import TechStackCard from "../components/cards/TechStackCard.astro";
 import ContactLinksCard from "../components/cards/ContactLinksCard.astro";
-import StatusCard from "../components/cards/StatusCard.astro";
+import siteData from "../data/site.json";
 ---
 
 <Layout>
-  <main class="container">
-    <div class="bento-grid">
-      <div class="bento-col">
+  <div class="page">
+    <main class="container">
+      <div class="profile">
         <HeroCard delayIndex={1} />
-        <ContactLinksCard delayIndex={4} />
-        <TechStackCard delayIndex={7} />
+        <ContactLinksCard delayIndex={2} />
       </div>
-      <div class="bento-col">
-        <ProjectsCard delayIndex={2} />
-        <ToolsAndToysCard delayIndex={8} />
+      <TechStackCard delayIndex={3} />
+      <ProjectsCard delayIndex={4} />
+      <div class="extras">
+        <ToolsAndToysCard delayIndex={5} />
+        <GithubActivityCard delayIndex={6} />
       </div>
-      <div class="bento-col">
-        <GithubActivityCard delayIndex={1} />
-        <RecentContributionsCard delayIndex={6} />
-        <StatusCard delayIndex={9} />
-      </div>
-    </div>
-  </main>
+    </main>
+    <footer>
+      <a href={siteData.source} target="_blank" rel="noopener noreferrer" class="source text-secondary">{siteData.labels.source}</a>
+    </footer>
+  </div>
 </Layout>
 
 <style>
-  .container {
-    max-width: 1280px;
+  .page {
+    max-width: 88rem;
+    min-height: 100vh;
     margin: 0 auto;
-    padding: 48px 24px;
-  }
-
-  .bento-grid {
-    display: flex;
-    gap: 24px;
-    align-items: flex-start;
-  }
-
-  .bento-col {
-    flex: 1;
+    padding: 1rem 1.5rem 0.75rem;
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    min-width: 0;
+    justify-content: center;
+    gap: 0.5rem;
   }
 
-  @media (max-width: 1024px) {
-    .bento-grid {
-      flex-wrap: wrap;
-    }
-    .bento-col {
-      flex: 1 1 calc(50% - 12px);
-    }
+  .container {
+    display: grid;
+    gap: 1rem;
   }
 
-  @media (max-width: 768px) {
+  .profile, .extras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .profile :global(.hero-card) { flex: 2 1 20rem; }
+  .profile :global(.quick-connect) { flex: 1 1 16rem; }
+  .extras :global(.tools-toys-card) { flex: 1.8 1 30rem; }
+  .extras :global(.github-activity) { flex: 1 1 17rem; }
+
+  footer { text-align: right; }
+  .source { font-size: 0.8125rem; }
+  .source:hover { color: var(--text-primary); }
+
+  /* Hero and contact on the left of the stack and the projects; tools and activity across the bottom. */
+  @media (min-width: 80rem) {
     .container {
-      padding: 24px;
+      --side: clamp(19rem, 24vw, 21.5rem);
+      grid-template-columns: var(--side) minmax(0, 1fr);
     }
-    .bento-col {
-      flex: 1 1 100%;
-    }
+    .profile { grid-row: span 2; flex-flow: column; }
+    .profile :global(.hero-card), .extras :global(.tools-toys-card) { flex: 1; }
+    .profile :global(.quick-connect) { flex: none; }
+    .extras { grid-column: 1 / -1; flex-wrap: nowrap; }
+    .extras :global(.github-activity) { flex: none; width: var(--side); }
   }
 </style>
