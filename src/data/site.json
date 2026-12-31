@@ -4,7 +4,7 @@
     "subtitle": "Senior Backend Engineer Java & Spring",
     "website": "alarcia.dev",
     "avatar": "/logo-256.webp",
-    "description": "Java & Spring for banking and the public sector. After hours, I build my own tools with a couple of agents by my side. Coding since 2015.",
+    "description": "Backend for banking and the public sector. After hours, I build my own tools with a couple of agents by my side. Coding since 2015.",
     "summary": "Senior Backend Engineer working with Java & Spring for banking and the public sector. Coding since 2015, and building my own tools after hours."
   },
   "contact": {
@@ -23,7 +23,7 @@
     "toolsAndToys": "TOOLS & TOYS",
     "githubActivity": "Activity",
     "coreStack": "Core stack",
-    "sideProjects": "Side projects",
+    "alsoUsed": "Also used",
     "quickConnect": "",
     "source": "Source"
   }

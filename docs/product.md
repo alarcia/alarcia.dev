@@ -26,5 +26,6 @@ Mainly recruiters, and anyone else looking for a concise introduction to the pro
 | Project | A medium-sized or serious piece of work presented as primary portfolio work. | `projects` |
 | Tool | A small experiment with practical utility. | `toolsAndToys[].type: "tool"` |
 | Toy | A small, playful or trivial experiment, including games. | `toolsAndToys[].type: "toy"` |
-| Core stack | The best-mastered technologies, shown first and larger than those used in side projects. | `core` |
+| Core stack | The best-mastered technologies, shown first and larger than the rest. | `core` |
+| Also used | Other technologies used at work or in side projects. | `alsoUsed` |
 | Featured link | A project link shown as a button, such as a live demo. | `links[].featured` |

@@ -31,11 +31,16 @@
       "link": "https://www.docker.com/"
     }
   ],
-  "sideProjects": [
+  "alsoUsed": [
     {
       "name": "Python",
       "icon": "python",
       "link": "https://www.python.org/"
+    },
+    {
+      "name": "Go",
+      "icon": "go",
+      "link": "https://go.dev/"
     },
     {
       "name": "Astro",
@@ -51,6 +56,11 @@
       "name": "Laravel",
       "icon": "laravel",
       "link": "https://laravel.com/"
+    },
+    {
+      "name": "Symfony",
+      "icon": "symfony",
+      "link": "https://symfony.com/"
     },
     {
       "name": "PostgreSQL",
