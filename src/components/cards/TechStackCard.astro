@@ -16,7 +16,7 @@ const { delayIndex } = Astro.props;
       <a href={tech.link} target="_blank" rel="noopener noreferrer" class="tech-item" title={tech.name}>
         <div class="tech-icon-wrapper">
           <img 
-            src={`https://go-skill-icons.vercel.app/api/icons?i=${tech.icon}&theme=light`} 
+            src={`/tech-icons/${tech.icon}.svg`}
             alt={tech.name}
             loading="lazy"
             width="40"
