@@ -8,15 +8,66 @@ on:
 permissions:
   contents: read
 
-jobs:
-  deploy:
-    runs-on: self-hosted
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v5
+# Hosted runners run in parallel: without this, an older push could finish last and win.
+concurrency: deploy
 
-      - name: Build and Run Docker
-        env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+jobs:
+  build:
+    # Native ARM64 runner (free on public repos): builds for the Pi without QEMU.
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # No checkout needed: by default it builds the pushed commit straight from GitHub.
+      - uses: docker/build-push-action@v7
+        with:
+          push: true
+          tags: ghcr.io/${{ github.repository }}:latest
+          secrets: gh_token=${{ secrets.GH_TOKEN }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install cloudflared
         run: |
-          docker compose up -d --build
+          curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg >/dev/null
+          echo "deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main" | sudo tee /etc/apt/sources.list.d/cloudflared.list
+          sudo apt-get update && sudo apt-get install -y cloudflared
+
+      - name: Configure SSH through Cloudflare Access
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          cat << 'EOF' > ~/.ssh/config
+          Host pi-deploy
+            HostName ${{ secrets.SSH_HOST }}
+            User ${{ secrets.SSH_USER }}
+            IdentityFile ~/.ssh/id_ed25519
+            StrictHostKeyChecking no
+            ProxyCommand cloudflared access ssh --hostname %h --id ${{ secrets.CF_ACCESS_CLIENT_ID }} --secret ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+          EOF
+          chmod 600 ~/.ssh/config
+
+      # Sends the compose file along, so the Pi always runs the one in this repo.
+      - name: Deploy
+        run: |
+          ssh pi-deploy '
+            set -e
+            mkdir -p ~/alarcia.dev
+            cd ~/alarcia.dev
+            cat > docker-compose.yml
+            docker compose pull
+            docker compose up -d --remove-orphans
+            docker image prune -f
+          ' < docker-compose.yml
