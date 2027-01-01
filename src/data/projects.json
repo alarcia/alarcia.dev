@@ -14,6 +14,11 @@
       ],
       "links": [
         {
+          "name": "Live demo",
+          "url": "https://harvest-demo.alarcia.dev",
+          "featured": true
+        },
+        {
           "name": "GitHub",
           "url": "https://github.com/alarcia/harvest"
         }
