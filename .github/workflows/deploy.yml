@@ -36,8 +36,6 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-
       - name: Install cloudflared
         run: |
           curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg >/dev/null
@@ -59,15 +57,7 @@ jobs:
           EOF
           chmod 600 ~/.ssh/config
 
-      # Sends the compose file along, so the Pi always runs the one in this repo.
+      # The key can only run /usr/local/bin/ci-deploy on the Pi, which pulls and restarts this project.
+      # Nothing can be sent: if docker-compose.yml changes, copy it by hand to ~/alarcia.dev on the Pi.
       - name: Deploy
-        run: |
-          ssh pi-deploy '
-            set -e
-            mkdir -p ~/alarcia.dev
-            cd ~/alarcia.dev
-            cat > docker-compose.yml
-            docker compose pull
-            docker compose up -d --remove-orphans
-            docker image prune -f
-          ' < docker-compose.yml
+        run: ssh pi-deploy alarcia.dev
